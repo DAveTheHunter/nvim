@@ -7,15 +7,28 @@ vim.pack.add({
     "https://github.com/nvim-lua/plenary.nvim",
     "https://github.com/rebelot/kanagawa.nvim",
     "https://github.com/rose-pine/neovim",
+    -- "https://github.com/OXY2DEV/markview.nvim",
     "https://github.com/nvim-lualine/lualine.nvim",
     -- "https//github.com/trope/vim-fugitive",
     "https://github.com/rafamadriz/friendly-snippets",
     "https://github.com/nvim-tree/nvim-web-devicons",
     "https://github.com/mason-org/mason.nvim",
+    "https://github.com/windwp/nvim-autopairs",
     "https://github.com/neovim/nvim-lspconfig",
     { src = "https://github.com/nvim-treesitter/nvim-treesitter", branch = "main" },
 })
 
+-- Markview nvim
+
+-- require("markview").setup({
+--   preview = {
+--     icon_provider = "devicons", -- Options: "internal", "mini", or "devicons"
+--   },
+-- })
+
+-- autopairs
+
+require("nvim-autopairs").setup()
 
 --mini files
 require("mini.files").setup()
@@ -25,60 +38,60 @@ require("mini.files").setup()
 
 require("nvim-tree").setup()
 
-  -- OR setup with a config
+-- OR setup with a config
 
-  ---@type nvim_tree.config
-  local config = {
+---@type nvim_tree.config
+local config = {
     sort = {
-      sorter = "case_sensitive",
+        sorter = "case_sensitive",
     },
     view = {
-      width = 30,
+        width = 30,
     },
     renderer = {
-      group_empty = true,
+        group_empty = true,
     },
     filters = {
-      dotfiles = true,
+        dotfiles = true,
     },
-  }
-  require("nvim-tree").setup(config)
+}
+require("nvim-tree").setup(config)
 
-  local function my_on_attach(bufnr)
-      local api = require "nvim-tree.api"
+local function my_on_attach(bufnr)
+    local api = require "nvim-tree.api"
 
-      local function opts(desc)
-          return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
-      end
+    local function opts(desc)
+        return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
+    end
 
-      -- default mappings
-      api.map.on_attach.default(bufnr)
+    -- default mappings
+    api.map.on_attach.default(bufnr)
 
-      -- custom mappings
-      vim.keymap.set("n", "E", "<cmd> NvimTreeToggle<CR>", { desc = "Toggle NvimTree file explorer" })
-      vim.keymap.set("n", "<C-t>", api.tree.change_root_to_parent,        opts("Up"))
-      vim.keymap.set("n", "?",     api.tree.toggle_help,                  opts("Help"))
-  end
+    -- custom mappings
+    vim.keymap.set("n", "E", "<cmd> NvimTreeToggle<CR>", { desc = "Toggle NvimTree file explorer" })
+    vim.keymap.set("n", "<C-t>", api.tree.change_root_to_parent, opts("Up"))
+    vim.keymap.set("n", "?", api.tree.toggle_help, opts("Help"))
+end
 
-  -- pass to setup along with your other config
-  require("nvim-tree").setup({
-      ---
-      on_attach = my_on_attach,
-      ---
-  })
-
-
-  -- MINI NOTIFY -- 
-  
-  require("mini.notify").setup({
-     content = {
-         format = function(notif)
-             return notif.msg
-         end,
-     },
+-- pass to setup along with your other config
+require("nvim-tree").setup({
+    ---
+    on_attach = my_on_attach,
+    ---
 })
 
--- mini cmdline completion 
+
+-- MINI NOTIFY --
+
+require("mini.notify").setup({
+    content = {
+        format = function(notif)
+            return notif.msg
+        end,
+    },
+})
+
+-- mini cmdline completion
 
 require("mini.cmdline").setup({
     autocorrect = { enable = false }
@@ -88,7 +101,7 @@ require("mini.cmdline").setup({
 
 require("mini.surround").setup()
 
--- telescope 
+-- telescope
 
 local telescope = require('telescope.builtin')
 
@@ -112,7 +125,7 @@ local MiniCompletions = require("mini.completion")
 --     }
 -- })
 --
---- mini completions --- 
+--- mini completions ---
 require("mini.completion").setup({
     lsp_completion = {
         auto_setup = true,
@@ -137,18 +150,18 @@ MiniSnippets.start_lsp_server({ match = false })
 
 vim.api.nvim_create_autocmd("ColorScheme", {
     callback = function()
-        vim.api.nvim_set_hl(0,"MiniSnippetsCurrent", {})
-        vim.api.nvim_set_hl(0,"MiniSnippetsCurrentReplace", {})
-        vim.api.nvim_set_hl(0,"MiniSnippetsFinal", {})
-        vim.api.nvim_set_hl(0,"MiniSnippetsUnvisited", {})
-        vim.api.nvim_set_hl(0,"MiniSnippetVisited", {})
+        vim.api.nvim_set_hl(0, "MiniSnippetsCurrent", {})
+        vim.api.nvim_set_hl(0, "MiniSnippetsCurrentReplace", {})
+        vim.api.nvim_set_hl(0, "MiniSnippetsFinal", {})
+        vim.api.nvim_set_hl(0, "MiniSnippetsUnvisited", {})
+        vim.api.nvim_set_hl(0, "MiniSnippetVisited", {})
     end,
 })
 
 
 -- treesitter
 
-require("treesitter")
+-- require("treesitter")
 
 -- lsp
 require("lsp")
@@ -164,7 +177,7 @@ require("lsp")
 -- vim.keymap.set("n", "<leader>gd", "<cmd>Gvdiffsplit<CR>", { desc = "Git diff split", })
 --
 
--- lua line 
+-- lua line
 
 local lualine = require("lualine")
 
@@ -252,3 +265,9 @@ lualine.setup({
         },
     },
 })
+
+
+-- theme switcher
+vim.keymap.set("n", "<leader>th", function()
+    require("theme").select()
+end, { desc = "Theme switcher" })

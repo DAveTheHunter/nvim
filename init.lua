@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-require("vim._core.ui2").enable({})
+-- require("vim._core.ui2").enable({})
 
 
 require("options")
@@ -7,6 +6,18 @@ require("keymaps")
 require("commands")
 require("pack")
 
-vim.cmd.colorscheme("kanagawa-dragon")
+require("theme").load()
+--
+-- require("rose-pine").setup({
+--     variant = "main",
+--     styles = {
+--         transparency = true,
+--         italic = false,
+--         bold = true,
+--     },
+-- })
+--
+-- vim.cmd.colorscheme("rose-pine")
 
->>>>>>> f1bf61f3ffc1056b318f5f043506843fa95c9089
+-- require("theme-switcher").setup()
+

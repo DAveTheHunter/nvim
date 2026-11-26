@@ -23,8 +23,65 @@ vim.lsp.enable({
     "python-lsp-server",
     "pyright",
     "lua_ls",
+    "typescript-language-server",
     "marksman",
     "gopls",
     "rust_analyzer",
     "clangd",
 })
+
+-- Lua Language Server
+
+vim.lsp.config("lua_ls", {
+    settings = {
+        Lua = {
+            diagnostics = {
+                globals = { "vim" },
+            },
+
+            workspace = {
+                library = vim.api.nvim_get_runtime_file("", true),
+                checkThirdParty = false,
+            },
+
+            completion = {
+                callSnippet = "Replace",
+            },
+
+            telemetry = {
+                enable = false,
+            },
+        },
+    },
+})
+
+vim.lsp.enable("lua_ls")
+
+-- javascript/typescript
+
+vim.lsp.config("ts_ls", {
+    settings = {
+        typescript = {
+            preferences = {
+                includeCompletionsForModuleExports = true,
+            },
+        },
+        javascript = {
+            preferences = {
+                includeCompletionsForModuleExports = true,
+            },
+        },
+    },
+})
+
+-- C/Cpp
+
+vim.lsp.config("clangd", {
+    cmd = {
+        "clangd",
+        "--background-index",
+        "--clang-tidy",
+    },
+})
+
+
