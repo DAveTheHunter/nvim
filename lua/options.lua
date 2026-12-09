@@ -12,7 +12,7 @@ vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 
-vim.opt.wrap = false
+vim.opt.wrap = true
 vim.opt.smartindent = true
 vim.opt.inccommand = "split"
 
@@ -23,6 +23,9 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.laststatus = 3
 
+vim.opt.fillchars = {
+    eob = " ",
+}
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.undodir = vim.fn.stdpath("data") .. "/undodir"
@@ -44,3 +47,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
         vim.hl.on_yank()
     end,
 })
+
+
+

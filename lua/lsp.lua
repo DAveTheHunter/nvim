@@ -21,6 +21,7 @@ vim.lsp.config("lua_ls", {
 
 vim.lsp.enable({
     "python-lsp-server",
+    "qmlls",
     "pyright",
     "lua_ls",
     "typescript-language-server",

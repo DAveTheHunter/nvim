@@ -2,6 +2,7 @@ vim.pack.add({
     "https://github.com/bluz71/vim-moonfly-colors",
     "https://github.com/ellisonleao/gruvbox.nvim",
     "https://github.com/nvim-mini/mini.nvim",
+    { src = "https://github.com/stevearc/oil.nvim" },
     "https://github.com/nvim-tree/nvim-tree.lua",
     "https://github.com/nvim-telescope/telescope.nvim",
     "https://github.com/nvim-lua/plenary.nvim",
@@ -18,6 +19,10 @@ vim.pack.add({
     { src = "https://github.com/nvim-treesitter/nvim-treesitter", branch = "main" },
 })
 
+require("oil")
+
+require("Oil")
+
 -- Markview nvim
 
 -- require("markview").setup({
@@ -30,11 +35,13 @@ vim.pack.add({
 
 require("nvim-autopairs").setup()
 
+-- Oil nvim
+
+
 --mini files
 require("mini.files").setup()
 
 -- nvim tree
-
 
 require("nvim-tree").setup()
 
@@ -68,7 +75,7 @@ local function my_on_attach(bufnr)
     api.map.on_attach.default(bufnr)
 
     -- custom mappings
-    vim.keymap.set("n", "E", "<cmd> NvimTreeToggle<CR>", { desc = "Toggle NvimTree file explorer" })
+    vim.keymap.set("n", "e", "<cmd> NvimTreeToggle<CR>", { desc = "Toggle NvimTree file explorer" })
     vim.keymap.set("n", "<C-t>", api.tree.change_root_to_parent, opts("Up"))
     vim.keymap.set("n", "?", api.tree.toggle_help, opts("Help"))
 end

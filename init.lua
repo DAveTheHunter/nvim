@@ -7,6 +7,7 @@ require("commands")
 require("pack")
 
 require("theme").load()
+require("indentation")
 --
 -- require("rose-pine").setup({
 --     variant = "main",
